@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima Modelo: ar-condicionado em Cuiabá</title>
+<meta name="description" content="Instalação, limpeza e conserto de ar-condicionado em Cuiabá e região. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:title" content="Clima Modelo: ar-condicionado em Cuiabá">
+<meta property="og:description" content="Instalação, limpeza e conserto de ar-condicionado em Cuiabá e região. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a9d6e5">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+@property --calor { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+:root {
+  --tinta: #12343b; --quente: #f4a65a; --frio: #a9d6e5; --plastico: #f6f8f7;
+  --visor: #c3cfb8; --verde: #0b6449; --linha: #c9d6d8;
+  --titulo: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; color: var(--tinta); background: var(--plastico); font: 400 1.125rem/1.6 Barlow, Arial, sans-serif; }
+h1, h2, h3, p, ol, ul, dl, dd, blockquote, figure { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--titulo); text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: .98; font-weight: 700; }
+h2 { font-size: clamp(2rem, 4vw, 2.875rem); line-height: 1.05; font-weight: 700; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.faixa { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.zap { display: inline-block; padding: .8rem 1.25rem; border-radius: .75rem; background: var(--verde); color: #fff; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+.zap:hover { background: #084d38; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.aviso { background: var(--tinta); color: #fff; font-size: .9375rem; text-align: center; padding: .4rem 1rem; }
+.topo { position: sticky; top: 0; z-index: 2; background: var(--plastico); border-bottom: 1px solid var(--linha); }
+.topo .faixa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.marca { font: 700 1.375rem/1.1 var(--titulo); text-decoration: none; }
+.topo .zap { padding: .65rem 1rem; font-size: 1rem; flex: none; }
+
+.quarto { --calor: 0%; transition: --calor .5s; background: color-mix(in oklab, var(--quente) var(--calor), var(--frio)); }
+.quarto .faixa { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.chamada p { max-width: 34rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; }
+.controle { width: 100%; max-width: 22rem; margin: 0 auto; padding: 1.25rem; border: 0; border-radius: 2.75rem 2.75rem 3.5rem 3.5rem; background: var(--plastico);
+  box-shadow: inset 0 -10px 0 #dfe7e6, 0 28px 40px -18px color-mix(in oklab, var(--tinta) 55%, transparent); }
+.visor { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 8rem; padding: 1rem 1.25rem; border-radius: 1.5rem 1.5rem .6rem .6rem; background: var(--visor); box-shadow: inset 0 3px 0 #a3b197; }
+.visor p { font-weight: 600; line-height: 1.2; }
+.visor svg { height: 5rem; flex: none; fill: var(--tinta); }
+.visor .apagado { opacity: .07; }
+.temp { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-block: 1rem; }
+.temp button { min-height: 3rem; border: 0; border-radius: 2rem; background: #dfe7e6; color: inherit; font: 600 1.5rem/1 var(--titulo); cursor: pointer; box-shadow: 0 3px 0 #b7c5c6; }
+.temp button:active { transform: translateY(3px); box-shadow: none; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { padding: 0; margin-bottom: .6rem; font-weight: 600; }
+.opcoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.opcoes label { position: relative; flex: 1 1 auto; }
+.opcoes input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.opcoes span { display: block; padding: .6rem .9rem; border-radius: .6rem; background: #dfe7e6; font-size: 1rem; font-weight: 500; line-height: 1.3; text-align: center; }
+.opcoes input:checked + span { background: var(--tinta); color: #fff; }
+.opcoes input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.controle .zap { display: block; margin-bottom: 1.25rem; padding: 1rem; font-size: 1.125rem; border-radius: .75rem .75rem 2rem 2rem; }
+
+.bloco { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.servicos dl { margin-top: 2.5rem; }
+.servicos dl > div { display: grid; gap: .25rem; padding-block: 1.4rem; border-top: 1px solid var(--linha); }
+.servicos dt { font: 600 1.5rem/1.2 var(--titulo); }
+.servicos dd { max-width: 38rem; }
+.passos { background: var(--tinta); color: #fff; }
+.passos ol { display: grid; gap: 2rem; margin-top: 2.5rem; padding-left: 1.5rem; }
+.passos li::marker { font: 700 1.5rem var(--titulo); color: var(--frio); }
+.passos h3 { font: 600 1.5rem/1.2 var(--titulo); margin-bottom: .4rem; }
+.passos :focus-visible { outline-color: #fff; }
+.duvidas details { border-bottom: 1px solid var(--linha); }
+.duvidas summary { padding-block: 1.1rem; font-weight: 600; cursor: pointer; }
+.duvidas details p { max-width: 40rem; padding-bottom: 1.4rem; }
+.avaliacoes { background: #e3eff2; }
+.avaliacoes .lista { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.avaliacoes figcaption { margin-top: .5rem; font-weight: 600; }
+.regiao { background: var(--frio); }
+.regiao ul { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-block: 1.5rem; list-style: none; font: 600 1.5rem/1.4 var(--titulo); }
+.regiao .zap { margin-top: 1.75rem; }
+footer { padding-block: 2rem; font-size: 1rem; }
+
+@media (min-width: 56rem) {
+  .quarto .faixa { grid-template-columns: 1fr 22rem; align-items: center; gap: 4rem; }
+  .servicos dl > div { grid-template-columns: 20rem 1fr; gap: 2rem; }
+  .passos ol { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; }
+  .duvidas .faixa { display: grid; grid-template-columns: 20rem 1fr; gap: 2rem; }
+  .avaliacoes .lista { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .quarto { transition: none; } }
+</style>
+</head>
+<body>
+<p class="aviso">Site de demonstração. Empresa fictícia.</p>
+<header class="topo"><div class="faixa">
+  <a class="marca" href="#inicio">Clima Modelo</a>
+  <a class="zap" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Quero%20um%20or%C3%A7amento.">Pedir orçamento</a>
+</div></header>
+
+<main>
+<section class="quarto" id="inicio"><div class="faixa">
+  <div class="chamada">
+    <h1>Seu ar gelando como deve</h1>
+    <p>Instalação, limpeza e conserto em Cuiabá e região. Diga o que está acontecendo e a mensagem para o técnico já sai pronta.</p>
+  </div>
+  <div class="controle">
+    <div class="visor"><p id="modo">Não gela</p><svg id="digitos" viewBox="0 0 128 100" aria-hidden="true"></svg></div>
+    <div class="temp">
+      <button type="button" data-passo="-1" aria-label="Diminuir a temperatura">−</button>
+      <button type="button" data-passo="1" aria-label="Aumentar a temperatura">+</button>
+    </div>
+    <output class="so-leitor" id="leitura"></output>
+    <fieldset>
+      <legend>O que está acontecendo?</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="problema" value="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Meu%20ar-condicionado%20n%C3%A3o%20est%C3%A1%20gelando." checked><span>Não gela</span></label>
+        <label><input type="radio" name="problema" value="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Meu%20ar-condicionado%20est%C3%A1%20pingando%20%C3%A1gua."><span>Está pingando</span></label>
+        <label><input type="radio" name="problema" value="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Meu%20ar-condicionado%20est%C3%A1%20fazendo%20barulho."><span>Faz barulho</span></label>
+        <label><input type="radio" name="problema" value="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Quero%20fazer%20a%20limpeza%20do%20meu%20ar-condicionado."><span>Quero limpar</span></label>
+        <label><input type="radio" name="problema" value="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Quero%20instalar%20um%20ar-condicionado."><span>Quero instalar</span></label>
+      </div>
+    </fieldset>
+    <a class="zap" id="enviar" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Meu%20ar-condicionado%20n%C3%A3o%20est%C3%A1%20gelando.">Chamar no WhatsApp</a>
+  </div>
+</div></section>
+
+<section class="bloco servicos"><div class="faixa">
+  <h2>O que a gente faz</h2>
+  <dl>
+    <div><dt>Instalação de split</dt><dd>Fixação das unidades, tubulação, vácuo e teste de funcionamento com você no local.</dd></div>
+    <div><dt>Limpeza e higienização</dt><dd>Filtros, serpentina, turbina e dreno limpos, com o ambiente protegido durante o serviço.</dd></div>
+    <div><dt>Conserto</dt><dd>Diagnóstico de aparelho que não gela, não liga, pinga ou faz barulho. Você aprova o valor antes do reparo.</dd></div>
+    <div><dt>Gás refrigerante</dt><dd>Localização e reparo do vazamento antes da recarga, para o problema não voltar.</dd></div>
+    <div><dt>Manutenção para empresas</dt><dd>Visitas programadas para lojas, escritórios e clínicas, com registro do que foi feito.</dd></div>
+  </dl>
+</div></section>
+
+<section class="bloco passos"><div class="faixa">
+  <h2>Do primeiro contato ao ar gelando</h2>
+  <ol>
+    <li><h3>Você manda a mensagem</h3><p>Conte o problema e, se puder, envie uma foto do aparelho e da etiqueta com o modelo.</p></li>
+    <li><h3>Combinamos a visita</h3><p>Você escolhe entre os horários disponíveis e já sabe o que será avaliado.</p></li>
+    <li><h3>Você aprova e a gente faz</h3><p>O serviço só começa depois que você concorda com o valor.</p></li>
+  </ol>
+</div></section>
+
+<section class="bloco duvidas"><div class="faixa">
+  <h2>Antes de chamar o técnico</h2>
+  <div>
+    <details open><summary>O ar parou de gelar. O que posso conferir?</summary><p>Veja se o controle está no modo de refrigeração, se a temperatura está abaixo da do ambiente e se os filtros estão limpos. Se continuar sem gelar, desligue o aparelho e chame a gente.</p></details>
+    <details><summary>O gás acaba com o tempo?</summary><p>Não. O gás circula em um sistema fechado. Se está faltando, há um vazamento que precisa ser reparado antes da recarga.</p></details>
+    <details><summary>De quanto em quanto tempo devo limpar?</summary><p>Depende do uso e do ambiente. Os filtros pedem limpeza frequente, como indica o manual. A limpeza completa costuma ser feita uma vez por ano em casa e mais vezes em comércio.</p></details>
+  </div>
+</div></section>
+
+<section class="bloco regiao"><div class="faixa">
+  <h2>Atendemos em Cuiabá</h2>
+  <ul><li>CPA</li><li>Coxipó</li><li>Tijucal</li><li>Pedra 90</li><li>Jardim Vitória</li><li>Santa Rosa</li><li>Várzea Grande</li></ul>
+  <p>Segunda a sábado, das 8h às 18h</p>
+  <a class="zap" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site.%20Voc%C3%AAs%20atendem%20no%20meu%20bairro%3F">Perguntar sobre meu bairro</a>
+</div></section>
+</main>
+<footer><div class="faixa">Clima Modelo, ar-condicionado em Cuiabá</div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const quarto = $('inicio');
+const FORMAS = ['10,4 46,4 38,14 18,14', '50,8 50,46 40,40 40,18', '50,54 50,92 40,82 40,60', '10,96 46,96 38,86 18,86', '6,54 6,92 16,82 16,60', '6,8 6,46 16,40 16,18', '10,50 18,45 38,45 46,50 38,55 18,55'];
+const ACESOS = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
+let temp = 23;
+function mostrar() {
+  $('digitos').innerHTML = [...String(temp)].map((d, i) => '<g transform="translate(' + i * 58 + ')">' +
+    FORMAS.map((p, s) => '<polygon points="' + p + '"' + (ACESOS[d].includes(s) ? '' : ' class="apagado"') + '/>').join('') + '</g>').join('') +
+    '<circle cx="121" cy="10" r="4.5" fill="none" stroke="#12343b" stroke-width="3"/>';
+  quarto.style.setProperty('--calor', Math.max(0, Math.min(100, (temp - 23) * 12.5)) + '%');
+}
+let queda;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  temp = 31;
+  queda = setInterval(() => { temp--; mostrar(); if (temp <= 23) clearInterval(queda); }, 220);
+}
+mostrar();
+document.querySelectorAll('[data-passo]').forEach((b) => b.addEventListener('click', () => {
+  clearInterval(queda);
+  temp = Math.max(16, Math.min(31, temp + Number(b.dataset.passo)));
+  mostrar();
+  $('leitura').textContent = temp + ' graus';
+}));
+function escolher(r) {
+  $('enviar').href = r.value;
+  $('modo').textContent = r.nextElementSibling.textContent;
+}
+document.querySelectorAll('[name=problema]').forEach((r) => r.addEventListener('change', () => escolher(r)));
+// O navegador pode restaurar outra opção ao recarregar a página.
+escolher(document.querySelector('[name=problema]:checked'));
+</script>
+</body>
+</html>
